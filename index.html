@@ -101,37 +101,37 @@
 
       <div class="grid">
         <label>Giá nhựa (đ/kg)
-          <input id="filamentPrice" type="number" step="any" placeholder="VD: 135280" />
+          <input id="filamentPrice" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 135280" />
         </label>
         <label>Khối lượng mô hình (g)
-          <input id="modelGrams" type="number" step="any" placeholder="VD: 143.16" />
+          <input id="modelGrams" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 143.16" />
         </label>
         <label>Khối lượng support (g)
-          <input id="supportGrams" type="number" step="any" placeholder="VD: 15.08" />
+          <input id="supportGrams" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 15.08" />
         </label>
         <label>Nhựa xả / purge thêm (g)
-          <input id="extraGrams" type="number" step="any" placeholder="Để trống nếu 0" />
+          <input id="extraGrams" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="Để trống nếu 0" />
         </label>
         <label>Giờ in (giờ)
-          <input id="hours" type="number" step="any" placeholder="VD: 9" />
+          <input id="hours" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="VD: 9" />
         </label>
         <label>Phút in (phút)
-          <input id="minutes" type="number" step="any" placeholder="VD: 26" />
+          <input id="minutes" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="VD: 26" />
         </label>
         <label>Công suất máy (W)
-          <input id="watts" type="number" step="any" placeholder="VD: 130" />
+          <input id="watts" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 130" />
         </label>
         <label>Giá điện (đ/kWh)
-          <input id="elecPrice" type="number" step="any" placeholder="VD: 3500" />
+          <input id="elecPrice" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 3500" />
         </label>
         <label>Hao mòn máy (đ/giờ)
-          <input id="wearPerHour" type="number" step="any" placeholder="VD: 4000" />
+          <input id="wearPerHour" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 4000" />
         </label>
         <label>Dự phòng lỗi (%)
-          <input id="bufferPct" type="number" step="any" placeholder="VD: 5" />
+          <input id="bufferPct" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 5" />
         </label>
         <label>Lợi nhuận thêm (%)
-          <input id="marginPct" type="number" step="any" placeholder="VD: 50" />
+          <input id="marginPct" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" placeholder="VD: 50" />
         </label>
       </div>
 
@@ -171,10 +171,12 @@
     const STORAGE_KEY = 'cost_3d_blank_preset_v1';
 
     const el = id => document.getElementById(id);
-    const num = id => {
-      const v = parseFloat(el(id).value);
+    const parseNum = raw => {
+      const cleaned = String(raw || '').replace(',', '.').trim();
+      const v = parseFloat(cleaned);
       return Number.isFinite(v) && v > 0 ? v : 0;
     };
+    const num = id => parseNum(el(id).value);
     const fmt = v => Math.round(v).toLocaleString('vi-VN') + ' đ';
 
     function calc() {
